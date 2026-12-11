@@ -111,14 +111,14 @@
         bluetooth_layer {
 // ------------------------------------------------------------------------------------------------------------------
 // | BT CLR | BT 0 | BT 1 | BT 2 | BT 3 | BT 4 |     |     |     |     |     |     |     |        |                 |
-// |        |      |      |      |      |      |     |     |     |     |     |     | MO(Win) |      NONE         |
+// |        |      |      |      |      |      |     |     |     |     |     |     | MO(BT)  |      NONE         |
 // |        |      |      |      |      |      |     |     |     |     |     |     |              NONE              |
 // |  RGB TOG  | NONE | NONE | NONE | NONE | NONE |     |     |     |     |     |                 |                 |
-// |        |      |      |                   NONE                     |     |     |     |        MO(Arr)         |
+// |        |      |      |                   NONE                     |     |     |     |        MO(Fn)          |
 // ------------------------------------------------------------------------------------------------------------------
             bindings = <
     &bt BT_CLR      &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4 &trans &trans &trans &trans &trans &trans &trans       &trans       &trans
-    &trans          &trans       &trans       &trans       &trans       &trans       &trans &trans &trans &trans &trans &trans &mo L_WIN_BASE &none
+    &trans          &trans       &trans       &trans       &trans       &trans       &trans &trans &trans &trans &trans &trans &mo L_BT     &none
     &trans          &trans       &trans       &trans       &trans       &trans       &trans &trans &trans &trans &trans &trans                &none
     &rgb_ug RGB_TOG &none        &none        &none        &none        &none        &trans &trans &trans &trans &trans &trans                &trans
     &trans          &trans       &trans                                 &none                                    &trans &trans &trans       &mo L_FUNCTION
@@ -163,14 +163,14 @@
 // -----------------------------------------------------------------------------------------------------------------------
 // |    `     |   F1    |   F2    |   F3    |  F4   |  F5   |  F6   |  F7   |  F8   |  F9  | F10  | F11  |  F12  | NONE |   NONE   |
 // | EFCT REV | TO(Def) | TO(Mac) | TO(Win) | HUEUP | SATUP | BRIUP | SPDUP |       | NONE |      |      | MO(BT) |     NONE     |
-// | EFCT FWD | TO(Num) |  NONE   |  NONE   | HUEDN | SATDN | BRIDN | SPDDN | NONE  | NONE | NONE |      |        BOOTLDR         |
+// | EFCT FWD | TO(Arr) |  NONE   |  NONE   | HUEDN | SATDN | BRIDN | SPDDN | NONE  | NONE | NONE |      |        BOOTLDR         |
 // |          |         |         |         |       |       |       |       |       |      |  UP  |                |              |
 // |          |         |         |                     TOG RGB                     | LEFT | DOWN | RIGHT |                       |
 // -----------------------------------------------------------------------------------------------------------------------
             bindings = <
     &kp GRAVE       &kp F1        &kp F2       &kp F3       &kp F4          &kp F5          &kp F6          &kp F7          &kp F8 &kp F9 &kp F10 &kp F11 &kp F12      &none    &none
     &rgb_ug RGB_EFR &to L_DEFAULT &to L_MAC_BASE &to L_WIN_BASE &rgb_ug RGB_HUI &rgb_ug RGB_SAI &rgb_ug RGB_BRI &rgb_ug RGB_SPI &trans &none  &trans  &trans  &mo L_BT     &none
-    &rgb_ug RGB_EFF &to L_NUMPAD  &none        &none        &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_BRD &rgb_ug RGB_SPD &none  &none  &none   &trans               &bootloader
+    &rgb_ug RGB_EFF &to L_ARROW   &none        &none        &rgb_ug RGB_HUD &rgb_ug RGB_SAD &rgb_ug RGB_BRD &rgb_ug RGB_SPD &none  &none  &none   &trans               &bootloader
     &trans          &trans        &trans       &trans       &trans          &trans          &trans          &trans          &trans &trans &kp UP  &trans               &trans
     &trans          &trans        &trans                                    &rgb_ug RGB_TOG                                 &kp LEFT &kp DOWN &kp RIGHT            &trans
             >;
